@@ -1,0 +1,4 @@
+﻿mode,n,batch_size,images_per_second,batch_1_vs_64_raw_differences
+nar,165,64,363.44599883233303,0
+ar,165,64,282.2054776770755,0
+ar_refine,165,64,283.52902174196544,0

@@ -1,0 +1,9 @@
+# Analysis only (observed in the Python environment used during transfer)
+# Does not install model/GPU dependencies. Not a full environment lock.
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.17.1
+RapidFuzz==4.0.1
+matplotlib==3.11.2
+Pillow==10.2.0
+lmdb==1.4.1

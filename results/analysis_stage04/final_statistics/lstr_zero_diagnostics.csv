@@ -1,0 +1,7 @@
+﻿variant,mode,eligible_images,unexpected_zero_count,unexpected_zero_pct
+lit,nar,6450,5,0.07751937984496124
+lit,ar,6450,4,0.062015503875969
+lit,ar_refine,6450,4,0.062015503875969
+dark,nar,6450,503,7.7984496124031
+dark,ar,6450,771,11.953488372093023
+dark,ar_refine,6450,774,12.0
