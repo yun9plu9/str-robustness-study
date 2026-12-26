@@ -1,0 +1,40 @@
+{
+  "status": "PASSED",
+  "analysis_type": "post_hoc_sensitivity_analysis",
+  "n_dark": 6588,
+  "n_excluded_q1": 1318,
+  "n_retained": 5270,
+  "quintile_counts": [
+    1318,
+    1317,
+    1318,
+    1317,
+    1318
+  ],
+  "original_e1_e2_agreement": true,
+  "other_heatmap_rows_unchanged": true,
+  "source_files_unchanged": true,
+  "source_sha256": {
+    "results\\analysis_stage04\\analysis.sqlite": "3098a3b9ea6c69566ff774bddfd0de02854971aeab226fe8ae2c2982a6b777b1",
+    "results\\analysis_stage04\\brightness\\lstr_image_properties.csv": "3a59f5e7cb9e8e601a07c02c2e0a25ce7af777d9f63c8459d27bcbb72aa2e832",
+    "results\\analysis_v2\\e1_factor_metrics.csv": "b0db8eeb6368229fb539813c38e37de0e5039cba2d3291719448b44ba3286915",
+    "results\\analysis_v2\\e1_matrix_wa_pct.csv": "b990f13f54b9bd2fa44fa52b12a8999473c3231515c4adaad39002132b476172",
+    "results\\analysis_v2\\e2_paired_degradation.csv": "21c25d0b4e5dca0e600fa802387d3d0f241a0087de0a4e27b523959e4a168728"
+  },
+  "hardest_factor_original": {
+    "crnn": "orientation",
+    "trba": "low_light",
+    "abinet": "low_light",
+    "parseq": "low_light",
+    "svtrv2-s": "low_light"
+  },
+  "hardest_factor_without_q1": {
+    "crnn": "orientation",
+    "trba": "low_light",
+    "abinet": "low_light",
+    "parseq": "low_light",
+    "svtrv2-s": "low_light"
+  },
+  "additional_inference": false,
+  "statistical_inference": false
+}
