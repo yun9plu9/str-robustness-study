@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "results/analysis_v2"
+DATA = ROOT / "results/benchmark"
 OUT = DATA / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -73,7 +73,7 @@ def style_axis(ax):
 
 
 # E1: heatmaps
-e1 = pd.read_csv(DATA / "e1_factor_metrics.csv")
+e1 = pd.read_csv(DATA / "factor_metrics.csv")
 
 for metric, title, cmap in [
     ("wa_pct", "Word accuracy (%)", "RdYlGn"),
@@ -126,11 +126,11 @@ for metric, title, cmap in [
     ax.set_title(title, pad=15)
     fig.colorbar(im, ax=ax, shrink=0.85)
 
-    save(fig, f"e1_heatmap_{metric}")
+    save(fig, f"heatmap_{metric}")
 
 
 # E2: reference vs degraded accuracy
-e2 = pd.read_csv(DATA / "e2_paired_degradation.csv")
+e2 = pd.read_csv(DATA / "paired_degradation.csv")
 
 for dataset, title, ref_label, deg_label in [
     ("lstr", "Low-light degradation", "Lit", "Dark"),
@@ -173,7 +173,7 @@ for dataset, title, ref_label, deg_label in [
     ax.legend()
 
     style_axis(ax)
-    save(fig, f"e2_reference_vs_degraded_{dataset}")
+    save(fig, f"reference_vs_degraded_{dataset}")
 
 
 # E2: accuracy loss
@@ -209,11 +209,11 @@ ax.legend()
 ax.margins(y=0.15)
 
 style_axis(ax)
-save(fig, "e2_accuracy_loss")
+save(fig, "accuracy_loss")
 
 
 # E3: occlusion severity
-ost = pd.read_csv(DATA / "e3_ost_severity.csv")
+ost = pd.read_csv(DATA / "occlusion_severity.csv")
 
 ost["group"] = (
     ost["severity"].fillna(ost["subset"])
@@ -251,11 +251,11 @@ ax.set_title("Accuracy by occlusion severity")
 ax.legend()
 
 style_axis(ax)
-save(fig, "e3_occlusion_severity")
+save(fig, "occlusion_severity")
 
 
 # E3: TextZoom difficulty
-tz = pd.read_csv(DATA / "e3_textzoom_severity.csv")
+tz = pd.read_csv(DATA / "textzoom_severity.csv")
 
 tz["group"] = (
     tz["severity"].fillna(tz["subset"])
@@ -300,11 +300,11 @@ for variant in ["hr", "lr"]:
     ax.legend()
 
     style_axis(ax)
-    save(fig, f"e3_textzoom_{variant}")
+    save(fig, f"textzoom_{variant}")
 
 
 # E3: TextZoom paired accuracy loss
-pairs = pd.read_csv(DATA / "e3_textzoom_paired.csv")
+pairs = pd.read_csv(DATA / "textzoom_paired.csv")
 pairs["subset"] = pairs["subset"].str.lower()
 
 fig, ax = plt.subplots(figsize=(8, 5))
@@ -334,6 +334,6 @@ ax.set_title("TextZoom degradation by difficulty")
 ax.legend()
 
 style_axis(ax)
-save(fig, "e3_textzoom_accuracy_loss")
+save(fig, "textzoom_accuracy_loss")
 
 print("\nALL FIGURES GENERATED")

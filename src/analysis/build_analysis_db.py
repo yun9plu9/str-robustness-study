@@ -9,7 +9,7 @@ from rapidfuzz.distance import Levenshtein
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "results" / "analysis_stage04"
+OUT = ROOT / "results" / "statistical_analysis"
 
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -29,12 +29,12 @@ SOURCES = {
     "abinet": "results/gpu_full_v2/abinet/predictions.jsonl",
     "parseq": "results/gpu_full_v2/parseq/predictions.jsonl",
     "svtrv2-s": "results/gpu_full_v2/svtrv2-s/predictions.jsonl",
-    "parseq_nar": "results/parseq_e5_v1/nar/predictions.jsonl",
-    "parseq_ar": "results/parseq_e5_v1/ar/predictions.jsonl",
+    "parseq_nar": "results/parseq_modes/nar/predictions.jsonl",
+    "parseq_ar": "results/parseq_modes/ar/predictions.jsonl",
 }
 
 REFINE_COPY = (
-    "results/parseq_e5_v1/ar_refine/predictions.jsonl"
+    "results/parseq_modes/ar_refine/predictions.jsonl"
 )
 
 MANIFEST = (

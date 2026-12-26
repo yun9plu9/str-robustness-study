@@ -10,8 +10,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "results/parseq_e5_v1"
-OUT = ROOT / "results/analysis_v2/figures"
+DATA = ROOT / "results/parseq_modes"
+OUT = ROOT / "results/benchmark/figures"
 
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -33,9 +33,9 @@ for name, expected in audit["files"].items():
 
 print("FILE INTEGRITY: OK")
 
-metrics = pd.read_csv(DATA / "e5_factor_metrics.csv")
-transitions = pd.read_csv(DATA / "e5_transitions.csv")
-speed = pd.read_csv(DATA / "e5_pilot_speed.csv")
+metrics = pd.read_csv(DATA / "factor_metrics.csv")
+transitions = pd.read_csv(DATA / "transitions.csv")
+speed = pd.read_csv(DATA / "pilot_speed.csv")
 
 labels = {
     "perspective": "Perspective",
@@ -167,7 +167,7 @@ fig.tight_layout(rect=[0, 0.08, 1, 0.94])
 
 for ext in ["png", "svg"]:
     fig.savefig(
-        OUT / f"e5_decoding_effects.{ext}",
+        OUT / f"decoding_effects.{ext}",
         dpi=200,
         bbox_inches="tight"
     )

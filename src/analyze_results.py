@@ -3,7 +3,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / "results/gpu_full_v2"
-OUTPUT = ROOT / "results/analysis_v2"
+OUTPUT = ROOT / "results/benchmark"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
 MODELS = ["crnn", "trba", "abinet", "parseq", "svtrv2-s"]
@@ -113,7 +113,7 @@ e1 = aggregate(main, ["model_id", "factor"])
 assert len(e1) == 40
 assert e1.groupby("factor")["n"].nunique().eq(1).all()
 
-save(e1, "e1_factor_metrics.csv")
+save(e1, "factor_metrics.csv")
 
 for metric in ["wa_pct", "cer_pct", "ned_pct"]:
     matrix = e1.pivot(
@@ -123,7 +123,7 @@ for metric in ["wa_pct", "cer_pct", "ned_pct"]:
     ).reindex(columns=MODELS)
 
     matrix.to_csv(
-        OUTPUT / f"e1_matrix_{metric}.csv",
+        OUTPUT / f"matrix_{metric}.csv",
         encoding="utf-8-sig",
         float_format="%.6f",
     )
@@ -222,7 +222,7 @@ assert e2.groupby("model_id")["n_pairs"].sum().eq(
     EXPECTED_PAIRS
 ).all()
 
-save(e2, "e2_paired_degradation.csv")
+save(e2, "paired_degradation.csv")
 
 # E3: quality by difficulty group
 ost = df[dataset.eq("ost")].copy()
@@ -241,8 +241,8 @@ e3_textzoom = aggregate(
     ["model_id", "subset", "severity", "variant"],
 )
 
-save(e3_ost, "e3_ost_severity.csv")
-save(e3_textzoom, "e3_textzoom_severity.csv")
+save(e3_ost, "occlusion_severity.csv")
+save(e3_textzoom, "textzoom_severity.csv")
 
 rows = []
 
@@ -262,7 +262,7 @@ assert e3_pairs.groupby("model_id")["n_pairs"].sum().eq(
     4371
 ).all()
 
-save(e3_pairs, "e3_textzoom_paired.csv")
+save(e3_pairs, "textzoom_paired.csv")
 
 # Overall metrics
 overall = aggregate(df, ["model_id"])

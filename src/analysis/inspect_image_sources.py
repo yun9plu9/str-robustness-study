@@ -3,7 +3,7 @@ import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DB = ROOT / "results" / "analysis_stage04" / "analysis.sqlite"
+DB = ROOT / "results" / "statistical_analysis" / "analysis.sqlite"
 
 conn = sqlite3.connect(
     DB.as_uri() + "?mode=ro",

@@ -11,12 +11,12 @@ import pandas as pd
 from scipy.stats import binomtest
 
 ROOT = Path(__file__).resolve().parents[2]
-DB = ROOT / "results/analysis_stage04/analysis.sqlite"
+DB = ROOT / "results/statistical_analysis/analysis.sqlite"
 GROUPS = ROOT / (
-    "results/analysis_stage05/low_light_sensitivity/"
+    "results/diagnostics/low_light_sensitivity/"
     "brightness_groups.csv"
 )
-OUT = ROOT / "results/analysis_stage05/decoding_errors"
+OUT = ROOT / "results/diagnostics/decoding_errors"
 DOC = ROOT / "docs/decoding_error_patterns.md"
 
 MODELS = [
@@ -477,14 +477,14 @@ evaluated models and LSTR dataset.
 
 ### Reproducibility
 
-Script: `src/analysis_stage05/analyze_decoding_error_patterns.py`
+Script: `src/diagnostics/analyze_decoding_error_patterns.py`
 
 Outputs:
 
-- `results/analysis_stage05/decoding_errors/numeric_errors.csv`
-- `results/analysis_stage05/decoding_errors/paired_tests.csv`
-- `results/analysis_stage05/decoding_errors/numeric_error_patterns.png`
-- `results/analysis_stage05/decoding_errors/numeric_error_patterns.svg`
+- `results/diagnostics/decoding_errors/numeric_errors.csv`
+- `results/diagnostics/decoding_errors/paired_tests.csv`
+- `results/diagnostics/decoding_errors/numeric_error_patterns.png`
+- `results/diagnostics/decoding_errors/numeric_error_patterns.svg`
 
 No additional model inference was performed.
 Original predictions and source data remain unchanged.

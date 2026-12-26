@@ -64,14 +64,14 @@ LSTR Q2-Q5. Остальные семь категорий E1 не измене�
 
 Запуск из корня репозитория:
 
-    python src/analysis_stage05/analyze_low_light_sensitivity.py
+    python src/diagnostics/analyze_low_light_sensitivity.py
 
 Необходимы база analysis.sqlite, таблица свойств
 изображений LSTR и исходные таблицы E1/E2.
 
 Результаты:
 
-    results/analysis_stage05/low_light_sensitivity/
+    results/diagnostics/low_light_sensitivity/
 
 Скрипт проверяет совпадение исходных метрик E1/E2,
 неизменность остальных строк тепловой карты и SHA-256

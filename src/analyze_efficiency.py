@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results/analysis_v2"
+OUT = ROOT / "results/benchmark"
 FIG = OUT / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 
@@ -62,7 +62,7 @@ df["gpu_cpu_speedup"] = (
 df["model"] = df["model_id"].map(labels)
 
 df.to_csv(
-    OUT / "e8_efficiency.csv",
+    OUT / "computational_efficiency.csv",
     index=False,
     encoding="utf-8-sig",
     float_format="%.6f",
@@ -119,7 +119,7 @@ for device, title in [
     ax.grid(axis="x", alpha=0.2)
     ax.set_axisbelow(True)
 
-    save(fig, f"e8_{device}_throughput")
+    save(fig, f"{device}_throughput")
 
 
 # Accuracy vs GPU throughput
@@ -150,7 +150,7 @@ ax.set_xlim(0, df["gpu_images_per_sec"].max() * 1.2)
 ax.set_ylim(0, 100)
 ax.grid(alpha=0.2)
 
-save(fig, "e8_accuracy_vs_gpu_speed")
+save(fig, "accuracy_vs_gpu_speed")
 
 print("\nEFFICIENCY SUMMARY")
 

@@ -10,7 +10,7 @@ from scipy.stats import binomtest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT / "results" / "analysis_stage04"
+BASE = ROOT / "results" / "statistical_analysis"
 OUT = BASE / "statistics"
 DB = BASE / "analysis.sqlite"
 

@@ -13,7 +13,7 @@ from matplotlib.ticker import MultipleLocator
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT / "results" / "analysis_stage04"
+BASE = ROOT / "results" / "statistical_analysis"
 OUT = BASE / "figures"
 DB = BASE / "analysis.sqlite"
 
@@ -217,7 +217,7 @@ fig.suptitle(
 
 save(
     fig,
-    "01_overall_model_metrics",
+    "overall_model_metrics",
     "33 675 изображений. "
     "95%-е доверительные интервалы: "
     "кластерный bootstrap.",
@@ -347,7 +347,7 @@ fig.suptitle(
 
 save(
     fig,
-    "02_model_specialization",
+    "model_specialization",
     "Выборка E1: 22 716 изображений. "
     "Категории могут различаться по составу данных.",
 )
@@ -412,7 +412,7 @@ fig.suptitle(
 
 save(
     fig,
-    "03_degradation_robustness",
+    "degradation_robustness",
     "LSTR: 6 588 пар. TextZoom: 4 371 пара. "
     "Меньшая потеря WA соответствует большей устойчивости.",
 )
@@ -523,7 +523,7 @@ fig.suptitle(
 
 save(
     fig,
-    "04_model_complementarity",
+    "model_complementarity",
     "Oracle WA предполагает выбор правильного ответа "
     "по известному эталону. Это не точность реального ансамбля.",
 )
@@ -630,7 +630,7 @@ ax.grid(axis="y")
 
 save(
     fig,
-    "05_character_error_structure",
+    "character_error_structure",
     "Выборка E1. Сумма трёх типов операций "
     "соответствует CER. Разбиение зависит "
     "от выбранного оптимального выравнивания.",
@@ -713,7 +713,7 @@ fig.suptitle(
 
 save(
     fig,
-    "06_decoding_text_length",
+    "decoding_text_length",
     "E1. Исправления рассчитаны среди ошибок NAR, "
     "ухудшения — среди правильных ответов NAR. "
     "Группа 13+: 335 изображений.",
@@ -828,7 +828,7 @@ fig.suptitle(
 
 save(
     fig,
-    "07_unexpected_zeros_brightness",
+    "unexpected_zeros_by_brightness",
     "LSTR: 6 450 тёмных изображений без цифры 0 "
     "в эталоне. Группы от самой тёмной (1) "
     "до наиболее светлой (5), по 1 290 изображений. "
@@ -885,7 +885,7 @@ ax.grid(axis="y")
 
 save(
     fig,
-    "08_punctuation_sensitivity",
+    "punctuation_sensitivity",
     "33 643 изображения с непустым буквенно-цифровым "
     "эталоном. Альтернативный протокол используется "
     "только для диагностики.",

@@ -14,9 +14,9 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT / "results/analysis_stage04"
-ORIGINAL = ROOT / "results/analysis_v2"
-OUT = ROOT / "results/analysis_stage05/low_light_sensitivity"
+BASE = ROOT / "results/statistical_analysis"
+ORIGINAL = ROOT / "results/benchmark"
+OUT = ROOT / "results/diagnostics/low_light_sensitivity"
 DB = BASE / "analysis.sqlite"
 
 MODELS = ["crnn", "trba", "abinet", "parseq", "svtrv2-s"]
@@ -75,9 +75,9 @@ def main():
     source_paths = [
         DB,
         BASE / "brightness/lstr_image_properties.csv",
-        ORIGINAL / "e1_factor_metrics.csv",
-        ORIGINAL / "e1_matrix_wa_pct.csv",
-        ORIGINAL / "e2_paired_degradation.csv"
+        ORIGINAL / "factor_metrics.csv",
+        ORIGINAL / "matrix_wa_pct.csv",
+        ORIGINAL / "paired_degradation.csv"
     ]
 
     hashes_before = {
@@ -268,7 +268,7 @@ def main():
         "record_id", "pair_id", "mean_brightness", "quintile"
     ]].to_csv(OUT / "brightness_groups.csv", index=False)
 
-    filtered_matrix.to_csv(OUT / "e1_matrix_wa_without_q1.csv")
+    filtered_matrix.to_csv(OUT / "matrix_wa_without_darkest_quintile.csv")
 
     brightness_summary = dark.groupby("quintile")[
         "mean_brightness"
@@ -284,8 +284,8 @@ def main():
 
     # Figures 01 and 04: accuracy and CER by quintile.
     for metric, ylabel, name in [
-        ("WA_pct", "Word accuracy (%)", "01_brightness_accuracy"),
-        ("CER_pct", "Character error rate (%)", "04_brightness_cer")
+        ("WA_pct", "Word accuracy (%)", "brightness_accuracy"),
+        ("CER_pct", "Character error rate (%)", "brightness_cer")
     ]:
         fig, ax = plt.subplots(figsize=(8, 5))
 
@@ -350,7 +350,7 @@ def main():
 
     fig.colorbar(im, ax=axes, label="Word accuracy (%)", shrink=0.8)
 
-    save_figure(fig, "02_heatmap_comparison")
+    save_figure(fig, "heatmap_comparison")
 
     # Standalone filtered heatmap for the presentation.
     fig, ax = plt.subplots(figsize=(9, 6))
@@ -373,7 +373,7 @@ def main():
             )
 
     fig.colorbar(im, ax=ax, label="Word accuracy (%)")
-    save_figure(fig, "05_heatmap_filtered")
+    save_figure(fig, "accuracy_heatmap_filtered")
 
 
     # Figure 03: paired degradation.
@@ -403,7 +403,7 @@ def main():
     ax.grid(axis="y", alpha=0.2)
     ax.legend(frameon=False)
 
-    save_figure(fig, "03_paired_degradation")
+    save_figure(fig, "paired_degradation")
 
     # Final audit.
     hashes_after = {

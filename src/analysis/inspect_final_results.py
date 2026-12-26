@@ -1,7 +1,7 @@
 ﻿from pathlib import Path
 import pandas as pd
 
-root = Path("results/analysis_stage04")
+root = Path("results/statistical_analysis")
 
 print("=" * 80)
 print("STAGE 04 - RESULT INVENTORY")

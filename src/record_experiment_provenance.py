@@ -241,7 +241,7 @@ report = [
     "| `src/run_pilot.py` | Пилотный эксперимент |",
     "| `src/benchmark_threads.py` | Подбор числа потоков |",
     "| `src/benchmark_batches.py` | Подбор размера пакета CPU |",
-    "| `colab_test.ipynb` | GPU-эксперимент |",
+    "| `model_evaluation.ipynb` | GPU-эксперимент |",
     "| `src/audit_gpu_results.py` | Итоговая проверка результатов |",
     "",
     "## 6. Пилотный эксперимент",

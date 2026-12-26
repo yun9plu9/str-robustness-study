@@ -10,7 +10,7 @@ from scipy import stats
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT / "results" / "analysis_stage04"
+BASE = ROOT / "results" / "statistical_analysis"
 OUT = BASE / "final_statistics"
 DB = BASE / "analysis.sqlite"
 

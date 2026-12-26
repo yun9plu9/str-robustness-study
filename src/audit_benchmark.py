@@ -5,8 +5,9 @@ import pandas as pd
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "results/analysis_v2"
-E5 = ROOT / "results/parseq_e5_v1"
+from legacy_paths import resolve_historical_path
+DATA = ROOT / "results/benchmark"
+E5 = ROOT / "results/parseq_modes"
 MAIN = ROOT / "results/gpu_full_v2"
 
 MODELS = ["crnn", "trba", "abinet", "parseq", "svtrv2-s"]
@@ -19,7 +20,7 @@ def read(name):
     return pd.read_csv(DATA / name)
 
 # E1
-e1 = read("e1_factor_metrics.csv")
+e1 = read("factor_metrics.csv")
 
 assert len(e1) == 40
 assert e1["factor"].nunique() == 8
@@ -30,7 +31,7 @@ assert not e1.duplicated(["model_id", "factor"]).any()
 print("E1: OK")
 
 # E2
-e2 = read("e2_paired_degradation.csv")
+e2 = read("paired_degradation.csv")
 
 assert len(e2) == 10
 assert e2.groupby("model_id")["n_pairs"].sum().eq(10959).all()
@@ -66,9 +67,9 @@ assert np.allclose(
 print("E2: OK")
 
 # E3
-ost = read("e3_ost_severity.csv")
-tz = read("e3_textzoom_severity.csv")
-tz_pairs = read("e3_textzoom_paired.csv")
+ost = read("occlusion_severity.csv")
+tz = read("textzoom_severity.csv")
+tz_pairs = read("textzoom_paired.csv")
 
 assert len(ost) == 10
 assert ost["n"].eq(2416).all()
@@ -93,7 +94,7 @@ assert audit["images"] == 33675
 assert audit["errors"] == 0
 
 for name, expected in audit["files"].items():
-    assert sha(E5 / name) == expected, name
+    assert sha(resolve_historical_path(ROOT, E5 / name)) == expected, name
 
 summary = json.loads(
     (E5 / "summary.json").read_text(
@@ -111,8 +112,8 @@ assert sha(
     MAIN / "parseq/predictions.jsonl"
 )
 
-modes = pd.read_csv(E5 / "e5_factor_metrics.csv")
-transitions = pd.read_csv(E5 / "e5_transitions.csv")
+modes = pd.read_csv(E5 / "factor_metrics.csv")
+transitions = pd.read_csv(E5 / "transitions.csv")
 
 assert len(modes) == 27
 assert len(transitions) == 27
@@ -145,7 +146,7 @@ assert transitions[[
 print("E5: OK")
 
 # E8
-efficiency = read("e8_efficiency.csv")
+efficiency = read("computational_efficiency.csv")
 overall = read("overall_metrics.csv")
 
 assert len(efficiency) == 5
@@ -230,8 +231,8 @@ files += [
     E5 / "summary.json",
     E5 / "final_audit.json",
     E5 / "pilot_report.json",
-    E5 / "e5_factor_metrics.csv",
-    E5 / "e5_transitions.csv",
+    E5 / "factor_metrics.csv",
+    E5 / "transitions.csv",
 ]
 
 report["file_hashes"] = {
@@ -239,7 +240,7 @@ report["file_hashes"] = {
     for p in sorted(files)
 }
 
-target = DATA / "stage03_final_audit.json"
+target = DATA / "benchmark_integrity_audit.json"
 
 target.write_text(
     json.dumps(report, indent=2, ensure_ascii=False),

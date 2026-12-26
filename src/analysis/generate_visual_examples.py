@@ -16,7 +16,7 @@ from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT / "results" / "analysis_stage04"
+BASE = ROOT / "results" / "statistical_analysis"
 DATASETS = ROOT / "datasets"
 OUT = BASE / "examples"
 DB = BASE / "analysis.sqlite"

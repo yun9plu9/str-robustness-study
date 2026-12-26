@@ -1,5 +1,5 @@
 """Final integrity audit of stage 04. No model inference, no source modification.
-Install as src/analysis_stage04/finalize_stage04.py and run from project root.
+Install as src/analysis/audit_analysis.py and run from project root.
 """
 import csv
 import hashlib
@@ -10,9 +10,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT / 'results' / 'analysis_stage04'
+import sys
+sys.path.insert(0, str(ROOT / "src"))
+from legacy_paths import resolve_historical_path, legacy_filename
+BASE = ROOT / 'results' / 'statistical_analysis'
 DB = BASE / 'analysis.sqlite'
-REPORT = BASE / 'stage04_final_audit.json'
+REPORT = BASE / 'analysis_integrity_audit.json'
 DOCUMENT = ROOT / 'research' / '04_Анализ_результатов_и_проверка_гипотез.md'
 MODES = {'crnn', 'trba', 'abinet', 'parseq', 'svtrv2-s', 'parseq_nar', 'parseq_ar'}
 
@@ -30,10 +33,10 @@ AUDITS = [
     'figures/final_figures_audit.json',
 ]
 FIGURES = [
-    '01_overall_model_metrics', '02_model_specialization',
-    '03_degradation_robustness', '04_model_complementarity',
-    '05_character_error_structure', '06_decoding_text_length',
-    '07_unexpected_zeros_brightness', '08_punctuation_sensitivity',
+    'overall_model_metrics', 'model_specialization',
+    'degradation_robustness', 'model_complementarity',
+    'character_error_structure', 'decoding_text_length',
+    'unexpected_zeros_by_brightness', 'punctuation_sensitivity',
 ]
 EXAMPLES = [
     '01_model_specialization', '02_low_light_degradation',
@@ -105,7 +108,7 @@ def assert_rows(relative, expected):
 
 def verify_hashes(hashes, parent):
     for relative, expected in hashes.items():
-        path = parent / relative
+        path = resolve_historical_path(ROOT, parent / relative)
         require(sha256(path) == expected, f'Hash mismatch: {path}')
 
 
@@ -139,7 +142,9 @@ def main():
             verify_hashes(item['output_hashes'], (BASE / rel).parent)
     print(f'Previous block audits: {len(prior)} OK')
 
-    stage03_path = ROOT / 'results' / 'analysis_v2' / 'stage03_final_audit.json'
+    stage03_path = ROOT / 'results' / 'benchmark' / 'stage03_final_audit.json'
+    if not stage03_path.is_file():
+        stage03_path = stage03_path.with_name('benchmark_integrity_audit.json')
     stage03 = load_json(stage03_path)
     require(stage03.get('status') == 'ok', 'Stage 03 audit not OK')
     original_hashes = prior['data_audit.json']['source_hashes']
@@ -199,7 +204,7 @@ def main():
     verify_hashes(figure_audit['source_csv_hashes'], BASE)
     verify_hashes(figure_audit['figure_hashes'], BASE / 'figures')
     expected_figures = {f'{name}.{ext}' for name in FIGURES for ext in ('png', 'svg')}
-    require(set(figure_audit['figure_hashes']) == expected_figures, 'Figure inventory mismatch')
+    require({legacy_filename(name) for name in figure_audit['figure_hashes']} == expected_figures, 'Figure inventory mismatch')
     for names, directory in ((EXAMPLES, 'examples'),
                              (['mean_brightness','contrast_std','contrast_p95_p05'], 'brightness')):
         for name in names:
